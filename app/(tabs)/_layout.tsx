@@ -1,35 +1,53 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import CustomDrawerContent from '@/components/CustomDrawerContent'
+import { Ionicons } from '@expo/vector-icons'
+import { Drawer } from 'expo-router/drawer'
+import React from 'react'
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+const _layout = () => {
   return (
-    <Tabs
+    <Drawer
+      drawerContent={(props) => <CustomDrawerContent {...props} />}
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
+        drawerActiveTintColor: '#EA3C3C'
+      }}
+    >
+      <Drawer.Screen
+        name='index'
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: 'Dashboard',
+          drawerIcon: ({ color, size }) => <Ionicons name="home-outline" size={size ?? 22} color={color} />
         }}
       />
-      <Tabs.Screen
-        name="explore"
+      <Drawer.Screen
+        name='worldmap'
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'World Map',
+          drawerIcon: ({ color, size }) => <Ionicons name="map-outline" size={size ?? 22} color={color} />
         }}
       />
-    </Tabs>
-  );
+      <Drawer.Screen
+        name='newsfeed'
+        options={{
+          title: 'News Feed',
+          drawerIcon: ({ color, size }) => <Ionicons name="newspaper-outline" size={size ?? 22} color={color} />
+        }}
+      />
+      <Drawer.Screen
+        name='trackdatabase'
+        options={{
+          title: 'Track Database',
+          drawerIcon: ({ color, size }) => <Ionicons name="flag-outline" size={size ?? 22} color={color} />
+        }}
+      />
+      <Drawer.Screen
+        name='submitnews'
+        options={{
+          title: 'Submit News',
+          drawerIcon: ({ color, size }) => <Ionicons name="trending-up-outline" size={size ?? 22} color={color} />
+        }}
+      />
+    </Drawer>
+  )
 }
+
+export default _layout

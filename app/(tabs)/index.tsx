@@ -1,98 +1,93 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import Card from "@/components/Card";
+import News from "@/components/News";
+import Overview from "@/components/Overview";
+import { Ionicons } from "@expo/vector-icons";
+import { router } from "expo-router";
+import { Pressable, ScrollView, Text, View } from "react-native";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
-
-export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
-
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
-  );
+const colors = {
+  blue: '#1E40AF',
+  amber: '#92400e',
+  red: '#991b1b',
+  green: '#166534'
 }
 
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});
+export default function Index() {
+  return (
+    <ScrollView className="flex-1 bg-white" showsVerticalScrollIndicator={false} contentContainerStyle={{minHeight: "100%", paddingBottom: 10}}>
+      <View className="flex flex-col gap-5 bg-white py-5 px-4">
+          <View>
+              <Text className="text-center text-4xl font-bold text-primary">
+                Global Racetrack <Text className="text-accentColor">Monitor</Text>
+              </Text>
+              <Text className="text-lg leading-6 font-normal text-center text-gray-600 mt-4">Tracking the closure and preservation of motorsport venues worldwide</Text>
+          </View>
+
+          <Card title="Total Tracks Monitored" number="3" subtitle="Worldwide database" icon="flag-outline" bg="bg-lightBlue" textColor="text-blue-800" iconColor={colors.blue} />
+
+          <Card title="At Risk" number="1" subtitle="Closure announced" icon="warning-outline" bg="bg-yellowlight" textColor="text-amber-800" iconColor={colors.amber} />
+
+          <Card title="Recently Closed" number="1" subtitle="Permanent closures" icon="trending-down-outline" bg="bg-redlight" textColor="text-red-800" iconColor={colors.red} />
+
+          <Card title="News This Week" number="0" subtitle="Breaking updates" icon="newspaper-outline" bg="bg-greenlight" textColor="text-green-800" iconColor={colors.green} />
+
+          <View className='border border-gray-200/80 rounded-lg shadow-sm bg-white'>
+            <View className='flex flex-row p-6 border-b border-gray-200/80 gap-2'>
+              <Ionicons name='globe-outline' size={20} color='#EA3C3C' />
+              <Text className='text-xl font-semibold text-gray-900'>Global Overview</Text>
+            </View>
+            <View className="p-6 flex flex-col gap-4">
+              <Overview title="United Kingdom" subtitle="1 tracks monitored" avater="U" bg="bg-amber-100" color="text-amber-800" status="1 at risk" />
+
+              <Overview title="United States" subtitle="1 tracks monitored" avater="U" />
+
+              <Overview title="Belgium" subtitle="1 tracks monitored" avater="B" bg="bg-red-100" color="text-red-800" status="1 closed" />
+            </View>
+          </View>
+
+          <View className="border border-gray-200/80 rounded-lg shadow-sm bg-white">
+            <View className='flex flex-row p-6 border-b border-gray-200/80 justify-between items-center'>
+              <View className="w-[70%] flex flex-row gap-2 items-center">
+                <Ionicons name='newspaper-outline' size={20} color='#EA3C3C' />
+                <Text className='text-xl font-semibold text-gray-900'>Latest News</Text>
+              </View>
+              <View className="flex flex-col items-end w-[30%]">
+                <Pressable
+                  onPress={() => router.push('/newsfeed')}
+                  className="px-3 py-3 bg-white border border-red-200 w-28 rounded-lg hover:bg-red-50"
+                >
+                  <Text className="text-center font-semibold font-xs text-gray-800">View All</Text>
+                </Pressable>
+              </View>
+            </View>
+            <View className="p-6 flex flex-col gap-4">
+              <News 
+                cat="Critical Impact" 
+                status="Breaking" 
+                title="Historic Silverstone Classic Track Announces Closure After 76 Years" desc="Silverstone Classic Track faces closure after 76 years due to financial difficulties"
+                event="Motorsport Weekly" 
+                date="Dec 15, 2024" 
+                bgcat="bg-red-100" 
+                colorcat="text-red-800" 
+                bgstatus="bg-red-100"
+                colorstatus="text-red-800" 
+              />
+
+              <News 
+                cat="high impact" 
+                status="analysis" 
+                title="Pocono Raceway Ownership Change Sparks Closure Concerns" 
+                desc="Ownership changes at Pocono Raceway raise questions about the track's future"
+                event="Racing News Today" 
+                date="Dec 10, 2024" 
+                bgcat="bg-orange-100" 
+                colorcat="text-orange-800" 
+                bgstatus="bg-purple-100"
+                colorstatus="text-purple-800" 
+              />
+            </View>
+          </View>
+      </View>
+    </ScrollView>
+  );
+}

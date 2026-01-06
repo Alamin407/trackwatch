@@ -20,9 +20,9 @@ const News = ({cat, status, title, desc, event, date, colorcat, bgcat, bgstatus,
       <View className='flex flex-row justify-between items-center'>
         <View className='flex flex-row gap-2 items-center'>
             <Ionicons name='time-outline' size={16} color='#374151' />
-            <Text className='text-gray-500'>{event}</Text>
+            <Text className='text-xs text-gray-500'>{event}</Text>
             <Text className='text-gray-500'>.</Text>
-            <Text className='text-gray-500'>{date}</Text>
+            <Text className='text-xs text-gray-500'>{date}</Text>
         </View>
         <View className='flex flex-row justify-center items-end'>
             <Ionicons name='open-outline' size={16} color='#EA3C3C' />

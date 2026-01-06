@@ -1,6 +1,8 @@
+import Alert from "@/components/Alert";
 import Card from "@/components/Card";
 import News from "@/components/News";
 import Overview from "@/components/Overview";
+import QuickActions from "@/components/QuickActions";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { Pressable, ScrollView, Text, View } from "react-native";
@@ -85,6 +87,55 @@ export default function Index() {
                 bgstatus="bg-purple-100"
                 colorstatus="text-purple-800" 
               />
+
+              <News 
+                cat="medium impact" 
+                status="update" 
+                title="Spa-Francorchamps Historic Section Permanently Closed for Safety" 
+                desc="Historic section of Spa-Francorchamps closed permanently due to safety concerns"
+                event="European Racing Magazine" 
+                date="Jan 20, 2024" 
+                bgcat="bg-yellow-100" 
+                colorcat="text-yellow-800" 
+                bgstatus="bg-blue-100"
+                colorstatus="text-blue-800" 
+              />
+            </View>
+          </View>
+          <View className='border border-gray-200/80 rounded-lg shadow-sm bg-amber-50'>
+            <View className='flex flex-row p-6 border-b border-amber-200/80 gap-2'>
+              <Ionicons name='warning-outline' size={20} color='#92400e' />
+              <Text className='text-xl font-semibold text-amber-800'>Global Overview</Text>
+            </View>
+            <View className="p-6 flex flex-col gap-4">
+              <Alert 
+                title="Pocono Raceway East" 
+                location="Pennsylvania, USA"
+                closure="Jun 15, 2024"
+                status="in progress"
+                bg="bg-orange-100"
+                color="text-orange-800"
+                borderColor="border-orange-200"
+              />
+
+              <Alert 
+                title="Silverstone Classic Track" 
+                location="Northamptonshire, England"
+                closure="Dec 31, 2025"
+                status="announced"
+                bg="bg-amber-100"
+                color="text-amber-800"
+                borderColor="border-amber-200"
+              />
+            </View>
+          </View>
+          <View className='border border-red-200/50 rounded-lg shadow-sm bg-red-100'>
+            <View className='flex flex-row p-6 border-b border-red-200 gap-2'>
+              <Ionicons name='trending-down-outline' size={20} color='#991b1b' />
+              <Text className='text-xl font-semibold text-red-800'>Quick Actions</Text>
+            </View>
+            <View className="p-6 flex flex-col gap-4">
+              <QuickActions />
             </View>
           </View>
       </View>
